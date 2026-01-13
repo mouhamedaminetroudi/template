@@ -1,7 +1,7 @@
 {
     "nav": {
         "home": "Home",
-        "singleMenuItem": "Single menu item",
+        "singleMenuItem": "Product",
         "collapseMenu": {
             "collapseMenu": "Collapse menu item",
             "item1": "Collapse menu item 1",

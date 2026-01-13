@@ -8,7 +8,7 @@ export interface Meta {
     extraHeader?: LazyExoticComponent<() => JSX.Element>
     footer?: boolean
     layout?: LayoutType
-}
+}   
 
 export type Route = {
     key: string
