@@ -6,25 +6,45 @@ import { Link } from 'react-router-dom'
 
 const ProductTableTools = () => {
     return (
-        <div className="flex flex-col lg:flex-row lg:items-center">
-            <ProductTableSearch />
-            <ProductFilter />
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 w-full items-stretch sm:items-center ">
+            {/* Search - First element, takes more space on desktop */}
+            <div className="w-full sm:flex-1">
+                <ProductTableSearch />
+            </div>
+            
+            {/* Filter */}
+            <div className="w-full sm:w-auto">
+                <ProductFilter />
+            </div>
+            
+            {/* Export Button */}
             <Link
                 download
-                className="block lg:inline-block md:mx-2 md:mb-0 mb-4"
+                className="w-full sm:w-auto"
                 to="/data/product-list.csv"
                 target="_blank"
             >
-                <Button block size="sm" icon={<HiDownload />}>
+                <Button 
+                    block 
+                    size="sm" 
+                    icon={<HiDownload />}
+                    className="w-full"
+                >
                     Export
                 </Button>
             </Link>
-            <Link
-                className="block lg:inline-block md:mb-0 mb-4"
-                to="/app/sales/product-new"
-            >
-                <Button block variant="solid" size="sm" icon={<HiPlusCircle />}>
-                    Add Product
+            
+            {/* Add Product Button */}
+            <Link className="w-full sm:w-auto" to="/app/sales/product-new">
+                <Button 
+                    block 
+                    size="sm" 
+                    variant="solid" 
+                    icon={<HiPlusCircle />}
+                    className="w-full"
+                >
+                    <span className="hidden sm:inline">Add Product</span>
+                    <span className="sm:hidden">Add</span>
                 </Button>
             </Link>
         </div>

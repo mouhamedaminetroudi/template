@@ -1,6 +1,6 @@
 /** Example purpose only */
 const GroupSingleMenuItemView = () => {
-    return <div>GroupSingleMenuItemView</div>
+    return <div className="cursor-pointer">GroupSingleMenuItemView</div>
 }
 
 export default GroupSingleMenuItemView

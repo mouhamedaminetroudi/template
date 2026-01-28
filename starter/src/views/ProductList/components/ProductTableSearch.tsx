@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useEffect } from 'react'
 import Input from '@/components/ui/Input'
 import { HiOutlineSearch } from 'react-icons/hi'
 import {
@@ -7,42 +7,45 @@ import {
     useAppSelector,
     useAppDispatch,
 } from '../store'
-import debounce from 'lodash/debounce'
-import cloneDeep from 'lodash/cloneDeep'
 import type { TableQueries } from '@/@types/common'
 import type { ChangeEvent } from 'react'
 
 const ProductTableSearch = () => {
     const dispatch = useAppDispatch()
-
     const searchInput = useRef(null)
+    const debounceTimer = useRef<NodeJS.Timeout>()
 
     const tableData = useAppSelector(
         (state) => state.salesProductList.data.tableData,
     )
 
-    const debounceFn = debounce(handleDebounceFn, 500)
-
-    function handleDebounceFn(val: string) {
-        const newTableData = cloneDeep(tableData)
-        newTableData.query = val
-        newTableData.pageIndex = 1
-        if (typeof val === 'string' && val.length > 1) {
-            fetchData(newTableData)
+    // Cleanup on unmount
+    useEffect(() => {
+        return () => {
+            if (debounceTimer.current) {
+                clearTimeout(debounceTimer.current)
+            }
         }
-
-        if (typeof val === 'string' && val.length === 0) {
-            fetchData(newTableData)
-        }
-    }
-
-    const fetchData = (data: TableQueries) => {
-        dispatch(setTableData(data))
-        dispatch(getProducts(data))
-    }
+    }, [])
 
     const onEdit = (e: ChangeEvent<HTMLInputElement>) => {
-        debounceFn(e.target.value)
+        const value = e.target.value
+
+        // Clear previous timeout
+        if (debounceTimer.current) {
+            clearTimeout(debounceTimer.current)
+        }
+
+        // Set new timeout
+        debounceTimer.current = setTimeout(() => {
+            const newTableData: TableQueries = {
+                ...tableData,
+                query: value,
+                pageIndex: 1
+            }
+            dispatch(setTableData(newTableData))
+            dispatch(getProducts(newTableData))
+        }, 500)
     }
 
     return (
