@@ -57,12 +57,12 @@ const FilterForm = forwardRef<FormikProps<FormModel>, FilterFormProps>(
             >
                 {({ values, touched, errors }) => (
                     <Form>
-                        <FormContainer>
+                        <FormContainer className="space-y-4 sm:space-y-6">
                             <FormItem
                                 invalid={errors.name && touched.name}
                                 errorMessage={errors.name}
                             >
-                                <h6 className="mb-4">Included text</h6>
+                                <h6 className="mb-3 sm:mb-4 text-sm sm:text-base">Included text</h6>
                                 <Field
                                     type="text"
                                     autoComplete="off"
@@ -70,7 +70,7 @@ const FilterForm = forwardRef<FormikProps<FormModel>, FilterFormProps>(
                                     placeholder="Keyword"
                                     component={Input}
                                     prefix={
-                                        <HiOutlineSearch className="text-lg" />
+                                        <HiOutlineSearch className="text-base sm:text-lg" />
                                     }
                                 />
                             </FormItem>
@@ -78,7 +78,7 @@ const FilterForm = forwardRef<FormikProps<FormModel>, FilterFormProps>(
                                 invalid={errors.category && touched.category}
                                 errorMessage={errors.category as string}
                             >
-                                <h6 className="mb-4">Product Category</h6>
+                                <h6 className="mb-3 sm:mb-4 text-sm sm:text-base">Product Category</h6>
                                 <Field name="category">
                                     {({ field, form }: FieldProps) => (
                                         <>
@@ -93,38 +93,38 @@ const FilterForm = forwardRef<FormikProps<FormModel>, FilterFormProps>(
                                                 }
                                             >
                                                 <Checkbox
-                                                    className="mb-3"
+                                                    className="mb-2 sm:mb-3"
                                                     name={field.name}
                                                     value="bags"
                                                 >
-                                                    Bags{' '}
+                                                    <span className="text-sm sm:text-base">Bags</span>
                                                 </Checkbox>
                                                 <Checkbox
-                                                    className="mb-3"
+                                                    className="mb-2 sm:mb-3"
                                                     name={field.name}
                                                     value="cloths"
                                                 >
-                                                    Cloths{' '}
+                                                    <span className="text-sm sm:text-base">Cloths</span>
                                                 </Checkbox>
                                                 <Checkbox
-                                                    className="mb-3"
+                                                    className="mb-2 sm:mb-3"
                                                     name={field.name}
                                                     value="devices"
                                                 >
-                                                    Devices{' '}
+                                                    <span className="text-sm sm:text-base">Devices</span>
                                                 </Checkbox>
                                                 <Checkbox
-                                                    className="mb-3"
+                                                    className="mb-2 sm:mb-3"
                                                     name={field.name}
                                                     value="shoes"
                                                 >
-                                                    Shoes{' '}
+                                                    <span className="text-sm sm:text-base">Shoes</span>
                                                 </Checkbox>
                                                 <Checkbox
                                                     name={field.name}
                                                     value="watches"
                                                 >
-                                                    Watches{' '}
+                                                    <span className="text-sm sm:text-base">Watches</span>
                                                 </Checkbox>
                                             </Checkbox.Group>
                                         </>
@@ -135,7 +135,7 @@ const FilterForm = forwardRef<FormikProps<FormModel>, FilterFormProps>(
                                 invalid={errors.status && touched.status}
                                 errorMessage={errors.status as string}
                             >
-                                <h6 className="mb-4">Product Category</h6>
+                                <h6 className="mb-3 sm:mb-4 text-sm sm:text-base">Stock Status</h6>
                                 <Field name="status">
                                     {({ field, form }: FieldProps) => (
                                         <>
@@ -150,25 +150,25 @@ const FilterForm = forwardRef<FormikProps<FormModel>, FilterFormProps>(
                                                 }
                                             >
                                                 <Checkbox
-                                                    className="mb-3"
+                                                    className="mb-2 sm:mb-3"
                                                     name={field.name}
                                                     value={0}
                                                 >
-                                                    In Stock{' '}
+                                                    <span className="text-sm sm:text-base">In Stock</span>
                                                 </Checkbox>
                                                 <Checkbox
-                                                    className="mb-3"
+                                                    className="mb-2 sm:mb-3"
                                                     name={field.name}
                                                     value={1}
                                                 >
-                                                    Limited{' '}
+                                                    <span className="text-sm sm:text-base">Limited</span>
                                                 </Checkbox>
                                                 <Checkbox
-                                                    className="mb-3"
+                                                    className="mb-2 sm:mb-3"
                                                     name={field.name}
                                                     value={2}
                                                 >
-                                                    Out Of Stock{' '}
+                                                    <span className="text-sm sm:text-base">Out Of Stock</span>
                                                 </Checkbox>
                                             </Checkbox.Group>
                                         </>
@@ -182,7 +182,7 @@ const FilterForm = forwardRef<FormikProps<FormModel>, FilterFormProps>(
                                 }
                                 errorMessage={errors.productStatus}
                             >
-                                <h6 className="mb-4">Product Status</h6>
+                                <h6 className="mb-3 sm:mb-4 text-sm sm:text-base">Product Status</h6>
                                 <Field name="productStatus">
                                     {({ field, form }: FieldProps) => (
                                         <Radio.Group
@@ -195,9 +195,15 @@ const FilterForm = forwardRef<FormikProps<FormModel>, FilterFormProps>(
                                                 )
                                             }
                                         >
-                                            <Radio value={0}>Published</Radio>
-                                            <Radio value={1}>Disabled</Radio>
-                                            <Radio value={2}>Archive</Radio>
+                                            <Radio value={0} className="mb-2">
+                                                <span className="text-sm sm:text-base">Published</span>
+                                            </Radio>
+                                            <Radio value={1} className="mb-2">
+                                                <span className="text-sm sm:text-base">Disabled</span>
+                                            </Radio>
+                                            <Radio value={2}>
+                                                <span className="text-sm sm:text-base">Archive</span>
+                                            </Radio>
                                         </Radio.Group>
                                     )}
                                 </Field>
@@ -212,12 +218,21 @@ const FilterForm = forwardRef<FormikProps<FormModel>, FilterFormProps>(
 
 const DrawerFooter = ({ onSaveClick, onCancel }: DrawerFooterProps) => {
     return (
-        <div className="text-right w-full">
-            <Button size="sm" className="mr-2" onClick={onCancel}>
+        <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 w-full">
+            <Button 
+                size="sm" 
+                onClick={onCancel}
+                className="w-full sm:w-auto"
+            >
                 Cancel
             </Button>
-            <Button size="sm" variant="solid" onClick={onSaveClick}>
-                Query
+            <Button 
+                size="sm" 
+                variant="solid" 
+                onClick={onSaveClick}
+                className="w-full sm:w-auto"
+            >
+                Apply Filter
             </Button>
         </div>
     )
@@ -244,14 +259,15 @@ const ProductFilter = () => {
         <>
             <Button
                 size="sm"
-                className="block md:inline-block md:ltr:ml-2 md:rtl:mr-2 md:mb-0 mb-4"
+                className="w-full sm:w-auto"
                 icon={<HiOutlineFilter />}
                 onClick={() => openDrawer()}
             >
-                Filter
+                <span className="hidden xs:inline">Filter</span>
+                <span className="xs:hidden">Filter</span>
             </Button>
             <Drawer
-                title="Filter"
+                title="Filter Products"
                 isOpen={isOpen}
                 footer={
                     <DrawerFooter
@@ -261,6 +277,8 @@ const ProductFilter = () => {
                 }
                 onClose={onDrawerClose}
                 onRequestClose={onDrawerClose}
+                width={320}
+                className="sm:w-96"
             >
                 <FilterForm ref={formikRef} onSubmitComplete={onDrawerClose} />
             </Drawer>

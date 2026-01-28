@@ -8,10 +8,16 @@ injectReducer('salesProductList', reducer)
 
 const ProductList = () => {
     return (
-        <AdaptableCard className="h-full" bodyClass="h-full">
-            <div className="lg:flex items-center justify-between mb-4">
-                <h3 className="mb-4 lg:mb-0">Products</h3>
-                <ProductTableTools />
+        <AdaptableCard className="h-full w-full" bodyClass="h-full">
+            <div className="flex flex-col gap-4 mb-4 sm:mb-6 ">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">
+                        Products
+                    </h1>
+                    <div className="w-full sm:w-auto">
+                        <ProductTableTools />
+                    </div>
+                </div>
             </div>
             <ProductTable />
         </AdaptableCard>

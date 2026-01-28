@@ -19,6 +19,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src"],
+  "include": ["src", "../demo/src/views/sales/ProductNew/NewProduct.tsx"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
